@@ -1,7 +1,6 @@
 ```
-  def foo
-    puts 'bar'
-  end
+
+ **This is bold text**
 ```
 
 ```
