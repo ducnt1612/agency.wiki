@@ -344,3 +344,40 @@
     "message": "Lấy danh sách khách hàng không thành công"
   }
 ```
+
+#### 8. Sửa khách hàng
+- Đường dẫn : {{url}}/api/customer/edit
+- Phương thức : **POST**
+- Type : **Form data**
+- Params :
+```
+     "customer_name": (string) "Đức Siêu Béo",
+     "customer_phone": (string) "0987898000",
+     "customer_point": (string) "1000"
+     "avatar": (FILE) "a.png"
+```
+- Success : 
+```
+  {
+    "code": "200",
+    "status": "success",
+    "message": "Cập nhật thông tin khách hàng thành công",
+    "data": {
+        "customer_id": 2,
+        "customer_name": "Đức Siêu Béo",
+        "customer_phone": "0909890098",
+        "customer_type": "0",
+        "customer_point": "1000",
+        "customer_total_amount": "0",
+        "customer_avatar": "http://agency.test.vn:8888/storage/upload/158365100355687.jpg"
+    }
+}
+```
+- Error: 
+```
+  {
+    "code": "400",
+    "status": "error",
+    "message": "Cập nhật thông tin khách hàng không thành công"
+  }
+```
