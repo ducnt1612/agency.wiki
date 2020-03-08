@@ -1,11 +1,346 @@
+### I. Header Param
+
+| Key | Value |
+| ------------- | ------------- |
+| Content-Type  | application/json |
+| Authorization  | Bearer {{ token }}  |
+| username | {{username}} |
+
+### II. Link API
+
+#### 1. Đăng nhập
+- Đường dẫn : {{url}}/api/login
+- Phương thức : **POST**
+- Params :
+```
+  {
+        "username": (string) "vanha1",
+	"password": (string) "123456"
+  }
+```
+- Success : 
+```
+  {
+    "code": "200",
+    "status": "success",
+    "message": "Đăng nhập thành công",
+    "data": {
+               "id": 1,
+               "username": (string) "vanha",
+               "full_name": (string) "Lê Vân Hạ",
+               "phone": (string) "0962644778",
+               "email": (string) "vanha@gmail.com",
+               "avatar": (string) null,
+               "address": (string) "Hà Đông",
+               "token": (string) "1583250220c4ca4238a0b923820dcc509a6f75849b",
+               "created_at": (string) "2020-03-03 21:57:01",
+               "updated_at": (string) "2020-03-03 22:47:31"
+            }
+  }
+```
+- Error: 
+```
+  {
+      "code": "403",
+      "status": "error",
+      "message": "Mật khẩu không chính xác!"
+  }
 ```
 
- __This is bold text__
+#### 2. Đăng ký
+- Đường dẫn : {{url}}/api/register
+- Phương thức : **POST**
+- Type : **Form data**
+- Params :
 ```
-# The largest heading
-__This is bold text__
+     "username": (string) "ducsieubeo",
+     "password": (string) "123456"
+     "password_confirmation": (string) "123456"
+     "full_name": (string) "Đức béo"
+     "address": (string) "Ha Dong"
+     "phone": (string) "0987898792"
+     "email": (string) "a@gmail.com"
+     "avatar": (FILE) "a.png"
 ```
-  def foo
-    puts 'bar'
-  end
+- Success : 
+```
+  {
+    "code": "200",
+    "status": "success",
+    "message": "Tạo tài khoản thành công",
+    "data": {
+        "username": "ducsieubeo",
+        "full_name": "Đức béo",
+        "phone": "096789876",
+        "email": "hynka94@gmail.com",
+        "address": "Hà Đông",
+        "updated_at": "2020-03-04 15:33:58",
+        "created_at": "2020-03-04 15:33:58",
+        "id": 6,
+        "token": "15833360381679091c5a880faf6fb5e6087eb1b2dc",
+        "avatar": "http://agency.test.vn:8888/storage/upload/158333603895988.jpg"
+      }
+  }
+```
+- Error: 
+```
+  {
+    "code": "403",
+    "status": "error",
+    "message": "Đã tồn tại tài khoản"
+  }
+```
+
+#### 3. Thêm mới sản phẩm
+- Đường dẫn : {{url}}/api/product/add
+- Phương thức : **POST**
+- Type : **Form data**
+- Params :
+
+##### Note: discount_rate sẽ tính theo (%)
+```
+     "name": (string) "Dua hau ngot",
+     "code": (string) "dh1"
+     "qty": (string) "100"
+     "price": (string) "50000"
+     "discount_rate": (string) "3"
+     "unit": (string) "KG"
+     "image[]": (FILE) "a.png;b.png"
+```
+- Success : 
+```
+  {
+    "code": "200",
+    "status": "success",
+    "message": "Tạo sản phẩm thành công",
+    "data": {
+        "product_name": "Dưa hấu ngọt",
+        "product_code":"dh1",
+        "product_qty": "100",
+        "product_price": "50000",
+        "product_unit": "KG",
+        "product_discount_rate": "10",
+        "product_discount_price": "45000",
+        "product_medias": [
+            "http://agency.test.vn:8888/storage/upload/158342499295243.jpg",
+            "http://agency.test.vn:8888/storage/upload/158342499263707.jpg"
+        ]
+    }
+  }
+```
+- Error: 
+```
+  {
+    "code": "400",
+    "status": "error",
+    "message": "Đã tồn tại mã sản phẩm"
+  }
+```
+
+#### 4. Danh sách sản phẩm
+- Đường dẫn : {{url}}/api/product/list
+- Phương thức : **POST**
+- Params :
+```
+  {
+    "page" : "1",
+    "product_name" : "",
+    "code" : ""
+  }
+
+```
+- Success : 
+```
+  {
+    "code": "200",
+    "status": "success",
+    "message": "Lấy danh sách sản phẩm thành công",
+    "data": [
+        {
+            "stt": 1,
+            "product_id": 7,
+            "product_name": "Bánh mỳ",
+            "product_code": "bm1",
+            "product_price": "5000",
+            "product_qty": "5000",
+            "product_discount_rate": "2",
+            "product_discount_price": 4900,
+            "medias": [
+                "http://agency.test.vn:8888/storage/upload/158363209283176.jpg"
+            ]
+        },
+        {
+            "stt": 2,
+            "product_id": 8,
+            "product_name": "Truyện tranh Naruto",
+            "product_code": "naruto1",
+            "product_price": "20000",
+            "product_qty": "20000",
+            "product_discount_rate": "2",
+            "product_discount_price": 19600,
+            "medias": [
+                "http://agency.test.vn:8888/storage/upload/158363214745358.jpg",
+                "http://agency.test.vn:8888/storage/upload/158363214770438.jpg"
+            ]
+        },
+        {
+            "stt": 3,
+            "product_id": 9,
+            "product_name": "Dưa hấu ngọt",
+            "product_code": "dhn1",
+            "product_price": "20000",
+            "product_qty": "20000",
+            "product_discount_rate": "2",
+            "product_discount_price": 19600,
+            "medias": [
+                "http://agency.test.vn:8888/storage/upload/158363697961503.jpg",
+                "http://agency.test.vn:8888/storage/upload/158363697927969.jpg"
+            ]
+        }
+    ],
+    "total_page": 1
+  }
+```
+- Error: 
+```
+  {
+    "code": "400",
+    "status": "error",
+    "message": "Lấy danh sách sản phẩm không thành công"
+  }
+```
+
+#### 5. Sửa sản phẩm
+- Đường dẫn : {{url}}/api/product/edit
+- Phương thức : **POST**
+- Type : **Form data**
+- Params :
+##### Note: trường nào đưa vào thì mới bắt đầu check để sửa, sửa số lượng sẽ ở API khác
+```
+     "id": 9
+     "name": (string) "Dua hau khá ngọt",
+     "code": (string) "dh1"
+     "price": (string) "100000"
+     "discount_rate": (string) "3"
+     "unit": (string) "KG"
+     "image[]": (FILE) "c.png"
+```
+- Success : 
+```
+  {
+    "code": "200",
+    "status": "success",
+    "message": "Cập nhật sản phẩm thành công",
+    "data": {
+        "product_name": "Dưa hấu khá ngọt",
+        "product_code":"dh1",
+        "product_qty": "100",
+        "product_price": "100000",
+        "product_unit": "KG",
+        "product_discount_rate": "10",
+        "product_discount_price": "95000",
+        "product_medias": [
+            "http://agency.test.vn:8888/storage/upload/158342499295243.jpg",
+        ]
+    }
+  }
+```
+- Error: 
+```
+  {
+    "code": "400",
+    "status": "error",
+    "message": "Đã tồn tại mã sản phẩm"
+  }
+```
+
+#### 6. Thêm mới khách hàng
+- Đường dẫn : {{url}}/api/customer/add
+- Phương thức : **POST**
+- Type : **Form data**
+- Params :
+```
+     "customer_name": (string) "Nguyễn Đức Béo",
+     "customer_phone": (string) "0987898767"
+     "avatar": (FILE) "a.png"
+```
+- Success : 
+```
+  {
+    "code": "200",
+    "status": "success",
+    "message": "Tạo khách hàng thành công",
+    "data": {
+        "user_id": 1,
+        "customer_name": "Nguyễn Đức Béo",
+        "customer_phone": "0962644778",
+        "customer_point": 0,
+        "customer_type": 0,
+        "customer_total_amount": 0,
+        "updated_at": "2020-03-08 06:29:43",
+        "created_at": "2020-03-08 06:29:43",
+        "id": 2,
+        "customer_avatar": "http://agency.test.vn:8888/storage/upload/158364898360516.jpg"
+    }
+  }
+```
+- Error: 
+```
+  {
+    "code": "400",
+    "status": "error",
+    "message": "Đã tồn tại mã khách hàng với số điện thoại này"
+  }
+```
+
+#### 7. Danh sách khách hàng
+- Đường dẫn : {{url}}/api/customer/list
+- Phương thức : **POST**
+- Params :
+```
+  {
+    "page" : "1",
+    "customer_name" : "",
+    "customer_phone" : ""
+  }
+
+```
+- Success : 
+```
+  {
+    "code": "200",
+    "status": "success",
+    "message": "Lấy danh sách khách hàng thành công",
+    "data": [
+        {
+            "stt": 1,
+            "customer_id": 2,
+            "customer_name": "Nguyễn Đức Béo",
+            "customer_phone": "0962644778",
+            "customer_point": "0",
+            "customer_type": "0",
+            "customer_total_amount": "0",
+            "customer_avatar": ""
+        },
+        {
+            "stt": 2,
+            "customer_id": 3,
+            "customer_name": "Nguyễn Vũ Ngọc Diệp",
+            "customer_phone": "0962644770",
+            "customer_point": "0",
+            "customer_type": "0",
+            "customer_total_amount": "0",
+            "customer_avatar": ""
+        }
+    ],
+    "total_page": 1
+  }
+```
+- Error: 
+```
+  {
+    "code": "400",
+    "status": "error",
+    "message": "Lấy danh sách khách hàng không thành công"
+  }
 ```
