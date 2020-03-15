@@ -162,9 +162,12 @@
             "product_name": "Bánh mỳ",
             "product_code": "bm1",
             "product_price": "5000",
-            "product_qty": "5000",
+            "product_qty": "100",
+            "product_qty_pending": "0",
+            "product_qty_available": "100",
+            "unit": "cái",
             "product_discount_rate": "2",
-            "product_discount_price": 4900,
+            "product_discount_price": "4900",
             "medias": [
                 "http://agency.test.vn:8888/storage/upload/158363209283176.jpg"
             ]
@@ -175,9 +178,12 @@
             "product_name": "Truyện tranh Naruto",
             "product_code": "naruto1",
             "product_price": "20000",
-            "product_qty": "20000",
+            "product_qty": "100",
+            "product_qty_pending": "0",
+            "product_qty_available": "100",
+            "unit": "quyển",
             "product_discount_rate": "2",
-            "product_discount_price": 19600,
+            "product_discount_price": "19600",
             "medias": [
                 "http://agency.test.vn:8888/storage/upload/158363214745358.jpg",
                 "http://agency.test.vn:8888/storage/upload/158363214770438.jpg"
@@ -186,15 +192,17 @@
         {
             "stt": 3,
             "product_id": 9,
-            "product_name": "Dưa hấu ngọt",
+            "product_name": "Dưa hấu không ngọt",
             "product_code": "dhn1",
-            "product_price": "20000",
-            "product_qty": "20000",
-            "product_discount_rate": "2",
-            "product_discount_price": 19600,
+            "product_price": "100000",
+            "product_qty": "100",
+            "product_qty_pending": "0",
+            "product_qty_available": "100",
+            "unit": "KG",
+            "product_discount_rate": "5",
+            "product_discount_price": "95000",
             "medias": [
-                "http://agency.test.vn:8888/storage/upload/158363697961503.jpg",
-                "http://agency.test.vn:8888/storage/upload/158363697927969.jpg"
+                "http://agency.test.vn:8888/storage/upload/158364508956600.jpg"
             ]
         }
     ],
@@ -379,5 +387,76 @@
     "code": "400",
     "status": "error",
     "message": "Cập nhật thông tin khách hàng không thành công"
+  }
+```
+#### 9. Thêm vào giỏ hàng khi có khách hàng
+- Đường dẫn : {{url}}/api/quote/create
+- Phương thức : **POST**
+- Type : **Form data**
+- Params :
+```
+   {
+       "customer_id" : "2",
+       "product_id" : "7",
+       "product_qty" : "10",
+       "note" : "adu"
+
+   }
+
+```
+- Success : 
+```
+  {
+    "code": "200",
+    "status": "success",
+    "message": "Thêm sản phẩm vào giỏ hàng thành công",
+    "data": {
+        "id": 8,
+        "user_id": 1,
+        "user_name": "Lê Vân Hạ",
+        "customer_id": 2,
+        "customer_name": "Đức Siêu Béo",
+        "customer_phone": "0909890098",
+        "total_amount": 3518000,
+        "shipping_address": null,
+        "note": "adu",
+        "discount_amount": "4000",
+        "total_amount_receive": 3514000,
+        "status": "moi",
+        "created_at": "2020-03-15 14:45:11",
+        "updated_at": "2020-03-15 15:45:00",
+        "quote_item": [
+            {
+                "id": 8,
+                "quote_id": 8,
+                "product_id": 9,
+                "product_name": "Dưa hấu không ngọt",
+                "product_code": "dhn1",
+                "qty": "40",
+                "price": "85500",
+                "created_at": "2020-03-15 14:45:11",
+                "updated_at": "2020-03-15 15:40:46"
+            },
+            {
+                "id": 9,
+                "quote_id": 8,
+                "product_id": 7,
+                "product_name": "Bánh mỳ",
+                "product_code": "bm1",
+                "qty": "20",
+                "price": "4900",
+                "created_at": "2020-03-15 15:41:59",
+                "updated_at": "2020-03-15 15:45:00"
+            }
+        ]
+    }
+  }
+```
+- Error: 
+```
+  {
+    "code": "400",
+    "status": "error",
+    "message": "Thêm sản phẩm vào giỏ hàng không thành công"
   }
 ```
