@@ -647,3 +647,87 @@
     "message": "Không tồn tại giỏ hàng"
   }
 ```
+
+#### 13. lấy cấu hình chiết khấu theo loại khách hàng( không truyền vào type thì lấy cả hai)
+- Đường dẫn : {{url}}/api/config-discount-member/list
+- Phương thức : **POST**
+- Params :
+```
+{
+    "type" : ""
+}
+
+```
+- Success : 
+```
+ {
+    "code": "200",
+    "status": "success",
+    "message": "Lấy cấu hình thành công",
+    "data": [
+        {
+            "id": 1,
+            "type": 0,
+            "min_amount": "10000",
+            "discount_amount": "4000",
+            "created_at": "2020-03-09 21:37:58",
+            "updated_at": "2020-03-16 22:23:06",
+            "user_id": 1
+        },
+        {
+            "id": 2,
+            "type": 1,
+            "min_amount": "100000",
+            "discount_amount": "5000",
+            "created_at": "2020-03-09 21:38:08",
+            "updated_at": "2020-03-16 22:23:14",
+            "user_id": 1
+        }
+    ]
+ }
+```
+- Error: 
+```
+  {
+    "code": "400",
+    "status": "error",
+    "message": "Lấy cấu hình không thành công"
+  }
+```
+
+#### 14. Tạo cấu hình chiết khấu
+- Đường dẫn : {{url}}/api/config-discount-member/create
+- Phương thức : **POST**
+- Params :
+```
+  {
+    "type" : "0",
+    "min_amount" : "100000",
+    "discount_amount": "5000"
+  }
+```
+- Success : 
+```
+ {
+    "code": "200",
+    "status": "success",
+    "message": "Tạo cấu hình thành công",
+    "data": {
+        "type": "0",
+        "min_amount": "100000",
+        "discount_amount": "5000",
+        "user_id": 1,
+        "updated_at": "2020-03-16 15:48:15",
+        "created_at": "2020-03-16 15:48:15",
+        "id": 6
+    }
+  }
+```
+- Error: 
+```
+  {
+    "code": "400",
+    "status": "error",
+    "message": "Đã tồn tại cấu hình chiết khấu"
+  }
+```
