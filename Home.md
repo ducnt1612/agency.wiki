@@ -695,7 +695,7 @@
   }
 ```
 
-#### 14. Tạo cấu hình chiết khấu
+#### 14. Tạo cấu hình chiết khấu hoặc sửa cấu hình chiết khấu
 - Đường dẫn : {{url}}/api/config-discount-member/create
 - Phương thức : **POST**
 - Params :
@@ -729,5 +729,141 @@
     "code": "400",
     "status": "error",
     "message": "Đã tồn tại cấu hình chiết khấu"
+  }
+```
+
+#### 15. lấy ra cấu hình số tiền lên VIP
+- Đường dẫn : {{url}}/api/config-vip/detail
+- Phương thức : **GET**
+
+- Success : 
+```
+ {
+    "code": "200",
+    "status": "success",
+    "message": "Lấy cấu hình vip thành công",
+    "data": {
+        "id": "1",
+        "amount": "100000",
+        "user_id": 1,
+        "updated_at": "2020-03-16 15:48:15",
+        "created_at": "2020-03-16 15:48:15",
+    }
+  }
+
+  {
+    "code": "200",
+    "status": "success",
+    "message": "Chưa cấu hình vip với đại lý",
+    "data": ""
+  }
+```
+- Error: 
+```
+  {
+    "code": "400",
+    "status": "error",
+    "message": "Đã có lỗi xảy ra"
+  }
+```
+
+#### 16. Tạo cấu hình VIP hoặc sửa cấu hình VIP
+- Đường dẫn : {{url}}/api/config-discount-member/create
+- Phương thức : **POST**
+- Params :
+```
+  {
+     "amount" : "100000"
+  }
+```
+- Success : 
+```
+ {
+    "code": "200",
+    "status": "success",
+    "message": "Cập nhật cấu hình VIP thành công",
+    "data": {
+        "id": 1,
+        "amount": "100000",
+        "created_at": "2020-03-17 13:57:25",
+        "updated_at": "2020-03-17 13:59:12",
+        "user_id": 1
+    }
+  }
+```
+- Error: 
+```
+  {
+    "code": "400",
+    "status": "error",
+    "message": "Cập nhật cấu hình VIP không thành công "
+  }
+```
+
+#### 17. lấy ra cấu hình số tiền lên điểm thưởng
+- Đường dẫn : {{url}}/api/config-switch-point/detail
+- Phương thức : **GET**
+
+- Success : 
+```
+ {
+    "code": "200",
+    "status": "success",
+    "message": "Lấy cấu hình điểm thưởng thành công",
+    "data": {
+        "id": "1",
+        "amount": "5000",
+        "user_id": 1,
+        "updated_at": "2020-03-16 15:48:15",
+        "created_at": "2020-03-16 15:48:15",
+    }
+  }
+
+  {
+    "code": "200",
+    "status": "success",
+    "message": "Chưa cấu hình điểm thưởng với đại lý",
+    "data": ""
+  }
+```
+- Error: 
+```
+  {
+    "code": "400",
+    "status": "error",
+    "message": "Đã có lỗi xảy ra"
+  }
+```
+
+#### 16. Tạo cấu hình điêm thưởng hoặc sửa cấu hình điểm thưởng
+- Đường dẫn : {{url}}/api/config-discount-member/create
+- Phương thức : **POST**
+- Params :
+```
+  {
+     "amount" : "6000"
+  }
+```
+- Success : 
+```
+ {
+    "code": "200",
+    "status": "success",
+    "message": "Cập nhật cấu hình điểm thưởng thành công",
+    "data": {
+        "id": 1,
+        "amount": "6000",
+        "created_at": "2020-03-17 13:57:25",
+        "updated_at": "2020-03-17 13:59:12",
+        "user_id": 1
+    }
+  }
+```
+- Error: 
+```
+  {
+    "code": "400",
+    "status": "error",
+    "message": "Cập nhật cấu hình VIP không thành công "
   }
 ```
