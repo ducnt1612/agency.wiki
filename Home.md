@@ -8,6 +8,30 @@
 
 ### II. Link API
 
+```
+1. Đăng nhập: {{url}}/api/login
+2. Đăng kí : {{url}}/api/register
+3. Thêm mới sản phẩm: {{url}}/api/product/add
+4. Danh sách sản phẩm: {{url}}/api/product/list
+5. Sửa sản phẩm: {{url}}/api/product/edit
+6. Thêm mới khách hàng: {{url}}/api/customer/add
+7. Danh sách khách hàng: {{url}}/api/customer/list
+8. Sửa khách hàng: {{url}}/api/customer/edit
+9. Thêm vào giỏ hàng khi có khách hàng: {{url}}/api/quote/create
+10. Thêm vào giỏ hàng khi không có khách hàng: {{url}}/api/quote/create
+11. Xoá sản phẩm trong giỏ hàng khi không có khách hàng: {{url}}/api/quote/delete-quote-item
+12. Xoá sản phẩm trong giỏ hàng khi có khách hàng: {{url}}/api/quote/delete-quote-item
+13. lấy cấu hình chiết khấu theo loại khách hàng( không truyền vào type thì lấy cả hai): {{url}}/api/config-discount-member/list
+14. Tạo cấu hình chiết khấu hoặc sửa cấu hình chiết khấu: {{url}}/api/config-discount-member/create
+15. lấy ra cấu hình số tiền lên VIP: {{url}}/api/config-vip/detail
+16. Tạo cấu hình VIP hoặc sửa cấu hình VIP: {{url}}/api/config-discount-member/create
+17. lấy ra cấu hình số tiền lên điểm thưởng: {{url}}/api/config-switch-point/detail
+18. Tạo cấu hình điêm thưởng hoặc sửa cấu hình điểm thưởng: {{url}}/api/config-discount-member/create
+19. Tạo đơn hàng khi không có khách hàng: {{url}}/api/order/create
+20. Tạo đơn hàng khi có khách hàng: {{url}}/api/order/create
+
+```
+
 #### 1. Đăng nhập
 - Đường dẫn : {{url}}/api/login
 - Phương thức : **POST**
@@ -835,7 +859,7 @@
   }
 ```
 
-#### 16. Tạo cấu hình điêm thưởng hoặc sửa cấu hình điểm thưởng
+#### 18. Tạo cấu hình điêm thưởng hoặc sửa cấu hình điểm thưởng
 - Đường dẫn : {{url}}/api/config-discount-member/create
 - Phương thức : **POST**
 - Params :
@@ -868,7 +892,7 @@
   }
 ```
 
-#### 17. Tạo đơn hàng khi không có khách hàng
+#### 19. Tạo đơn hàng khi không có khách hàng
 - Đường dẫn : {{url}}/api/order/create
 - Phương thức : **POST**
 - Params :
@@ -921,7 +945,7 @@
   }
 ```
 
-#### 17. Tạo đơn hàng khi không có khách hàng
+#### 20. Tạo đơn hàng khi có khách hàng
 - Đường dẫn : {{url}}/api/order/create
 - Phương thức : **POST**
 - Params :
