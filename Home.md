@@ -867,3 +867,114 @@
     "message": "Cập nhật cấu hình VIP không thành công "
   }
 ```
+
+#### 17. Tạo đơn hàng khi không có khách hàng
+- Đường dẫn : {{url}}/api/order/create
+- Phương thức : **POST**
+- Params :
+```
+  {
+     "quote_id" : "13"
+  }
+```
+- Success : 
+```
+  {
+    "code": "200",
+    "status": "success",
+    "message": "Tạo đơn hàng thành công",
+    "data": {
+        "quote_id": 13,
+        "user_id": 1,
+        "user_name": "Lê Vân Hạ",
+        "total_amount": "171500",
+        "note": "adu",
+        "discount_amount": null,
+        "total_amount_receive": "171500",
+        "status": "hoan_thanh",
+        "updated_at": "2020-03-18 13:58:25",
+        "created_at": "2020-03-18 13:58:25",
+        "id": 1,
+        "item": [
+            {
+                "id": 1,
+                "order_id": 1,
+                "product_id": 7,
+                "product_name": "Bánh mỳ",
+                "product_code": "bm1",
+                "qty": "35",
+                "price": "4900",
+                "created_at": "2020-03-18 20:58:25",
+                "updated_at": "2020-03-18 20:58:25",
+                "product_discount_rate": null
+            }
+        ]
+    }
+  }
+```
+- Error: 
+```
+  {
+    "code": "400",
+    "status": "error",
+    "message": "Không tồn tại giỏ hàng"
+  }
+```
+
+#### 17. Tạo đơn hàng khi không có khách hàng
+- Đường dẫn : {{url}}/api/order/create
+- Phương thức : **POST**
+- Params :
+```
+  {
+     "quote_id" : "13",
+     "point" : "10"
+  }
+```
+- Success : 
+```
+  {
+    "code": "200",
+    "status": "success",
+    "message": "Tạo đơn hàng thành công",
+    "data": {
+        "quote_id": 20,
+        "user_id": 1,
+        "user_name": "Lê Vân Hạ",
+        "customer_id": 2,
+        "customer_name": "Đức Siêu Béo",
+        "customer_phone": "0909890098",
+        "total_amount": "78400",
+        "note": "adu",
+        "discount_amount": 70000,
+        "total_amount_receive": 8400,
+        "status": "hoan_thanh",
+        "point_used": "70",
+        "updated_at": "2020-03-18 15:46:47",
+        "created_at": "2020-03-18 15:46:47",
+        "id": 11,
+        "item": [
+            {
+                "id": 8,
+                "order_id": 11,
+                "product_id": 8,
+                "product_name": "Truyện tranh Naruto",
+                "product_code": "naruto1",
+                "qty": "4",
+                "price": "19600",
+                "created_at": "2020-03-18 22:46:47",
+                "updated_at": "2020-03-18 22:46:47",
+                "product_discount_rate": null
+            }
+        ]
+    }
+  }
+```
+- Error: 
+```
+  {
+    "code": "400",
+    "status": "error",
+    "message": "Không đủ điểm đổi thưởng"
+  }
+```
