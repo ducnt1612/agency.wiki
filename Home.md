@@ -8,7 +8,7 @@
 
 ### II. Link API
 
-```
+
 1. Đăng nhập: {{url}}/api/login
 2. Đăng kí : {{url}}/api/register
 3. Thêm mới sản phẩm: {{url}}/api/product/add
@@ -30,7 +30,7 @@
 19. Tạo đơn hàng khi không có khách hàng: {{url}}/api/order/create
 20. Tạo đơn hàng khi có khách hàng: {{url}}/api/order/create
 
-```
+
 
 #### 1. Đăng nhập
 - Đường dẫn : {{url}}/api/login
