@@ -13,7 +13,7 @@
 | 1 | Đăng nhập | api/login |
 | 2 | Đăng kí | api/register |
 | 3 | Thêm mới sản phẩm | api/product/add |
-| 4 | Xoá sản phẩm trong giỏ hàng \n khi có khách hàng | api/product/add |
+| 4 | Xoá sản phẩm trong giỏ hàng <br /> khi có khách hàng | api/product/add |
 
 
 
