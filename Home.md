@@ -7,10 +7,15 @@
 | username | {{username}} |
 
 ### II. Link API
+#### URL: http://hrm.gtechvn.org/
+| STT | Tên API | Đường dẫn |
+| ------------- | ------------- | ------------- |
+| 1 | Đăng nhập | api/login |
+| 2 | Đăng kí | api/register |
+| 3 | Thêm mới sản phẩm | api/product/add |
 
-| STT | Value |
-| ------------- | ------------- |
-| Content-Type  | application/json |
+
+
 1. Đăng nhập: {{url}}/api/login
 2. Đăng kí : {{url}}/api/register
 3. Thêm mới sản phẩm: {{url}}/api/product/add
