@@ -8,7 +8,9 @@
 
 ### II. Link API
 
-
+| STT | Value |
+| ------------- | ------------- |
+| Content-Type  | application/json |
 1. Đăng nhập: {{url}}/api/login
 2. Đăng kí : {{url}}/api/register
 3. Thêm mới sản phẩm: {{url}}/api/product/add
