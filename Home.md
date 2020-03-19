@@ -1,40 +1,41 @@
 ### I. Header Param
 
-| Key | Value |
+| Key | Value |
 | ------------- | ------------- |
 | Content-Type  | application/json |
 | Authorization  | Bearer {{ token }}  |
-| username | {{username}} |
+| username | {{username}} |
 
 ### II. Link API
 #### URL: http://hrm.gtechvn.org/
-| STT | Tên API | Đường dẫn |
+| STT | Tên API | Đường dẫn |
 | ------------- | ------------- | ------------- |
 | 1 | Đăng nhập | api/login |
 | 2 | Đăng kí | api/register |
 | 3 | Thêm mới sản phẩm | api/product/add |
 | 4 | Danh sách sản phẩm | api/product/list |
-| 5 | Sửa sản phẩm | api/product/edit |
-| 6 | Thêm mới khách hàng | api/customer/add |
+| 5 | Sửa sản phẩm | api/product/edit |
+| 6 | Thêm mới khách hàng | api/customer/add |
 | 7 | Danh sách khách hàng | api/customer/list |
-| 8 | Sửa khách hàng | api/customer/edit |
-| 9 | Thêm vào giỏ hàng khi <br /> có khách hàng | api/quote/create |
-| 10 | Thêm vào giỏ hàng khi <br /> không có khách hàng | api/quote/create |
-| 11 | Xoá sản phẩm trong giỏ hàng <br /> khi không có khách hàng | api/quote/delete-quote-item |
-| 12 | Xoá sản phẩm trong giỏ hàng <br /> khi có khách hàng | api/quote/delete-quote-item |
-| 13 | Lấy cấu hình chiết khấu <br /> theo loại khách hàng <br />( không truyền vào type thì lấy cả hai) | api/quote/delete-quote-item |
-| 14 | Tạo cấu hình chiết khấu <br /> hoặc sửa cấu hình chiết khấu | api/config-discount-member/create |
-| 15 | lấy ra cấu hình số tiền lên VIP | api/config-vip/detail |
-| 16 | Tạo cấu hình VIP hoặc sửa cấu hình VIP | api/config-discount-member/create |
-| 17 | lấy ra cấu hình số tiền lên điểm thưởng | api/config-switch-point/detail |
-| 18 | Tạo cấu hình điêm thưởng hoặc <br /> sửa cấu hình điểm thưởng | api/config-discount-member/create |
-| 19 | Tạo đơn hàng khi không có khách hàng | api/order/create |
-| 20 | Tạo đơn hàng khi có khách hàng | api/order/create |
+| 8 | Sửa khách hàng | api/customer/edit |
+| 9 | Thêm vào giỏ hàng khi <br /> có khách hàng | api/quote/create |
+| 10 | Thêm vào giỏ hàng khi <br /> không có khách hàng | api/quote/create |
+| 11 | Xoá sản phẩm trong giỏ hàng <br /> khi không có khách hàng | api/quote/delete-quote-item |
+| 12 | Xoá sản phẩm trong giỏ hàng <br /> khi có khách hàng | api/quote/delete-quote-item |
+| 13 | Lấy cấu hình chiết khấu <br /> theo loại khách hàng <br />( không truyền vào type thì lấy cả hai) | api/quote/delete-quote-item |
+| 14 | Tạo cấu hình chiết khấu <br /> hoặc sửa cấu hình chiết khấu | api/config-discount-member/create |
+| 15 | lấy ra cấu hình số tiền lên VIP | api/config-vip/detail |
+| 16 | Tạo cấu hình VIP hoặc sửa cấu hình VIP | api/config-discount-member/create |
+| 17 | lấy ra cấu hình số tiền lên điểm thưởng | api/config-switch-point/detail |
+| 18 | Tạo cấu hình điêm thưởng hoặc <br /> sửa cấu hình điểm thưởng | api/config-discount-member/create |
+| 19 | Tạo đơn hàng khi không có khách hàng | api/order/create |
+| 20 | Tạo đơn hàng khi có khách hàng | api/order/create |
 
 
 #### 1. Đăng nhập
-- Đường dẫn : {{url}}/api/login
+- Đường dẫn : {{url}}/api/login
 - Phương thức : **POST**
+- Type : **JSON**
 - Params :
 ```
   {
@@ -72,7 +73,7 @@
 ```
 
 #### 2. Đăng ký
-- Đường dẫn : {{url}}/api/register
+- Đường dẫn : {{url}}/api/register
 - Phương thức : **POST**
 - Type : **Form data**
 - Params :
@@ -115,16 +116,16 @@
   }
 ```
 
-#### 3. Thêm mới sản phẩm
-- Đường dẫn : {{url}}/api/product/add
+#### 3. Thêm mới sản phẩm
+- Đường dẫn : {{url}}/api/product/add
 - Phương thức : **POST**
 - Type : **Form data**
 - Params :
 
 ##### Note: discount_rate sẽ tính theo (%)
 ```
-     "name": (string) "Dua hau ngot",
-     "code": (string) "dh1"
+     "name": (string) "Dua hau ngot",
+     "code": (string) "dh1"
      "qty": (string) "100"
      "price": (string) "50000"
      "discount_rate": (string) "3"
@@ -162,8 +163,9 @@
 ```
 
 #### 4. Danh sách sản phẩm
-- Đường dẫn : {{url}}/api/product/list
+- Đường dẫn : {{url}}/api/product/list
 - Phương thức : **POST**
+- Type : **JSON**
 - Params :
 ```
   {
@@ -242,16 +244,16 @@
   }
 ```
 
-#### 5. Sửa sản phẩm
-- Đường dẫn : {{url}}/api/product/edit
+#### 5. Sửa sản phẩm
+- Đường dẫn : {{url}}/api/product/edit
 - Phương thức : **POST**
 - Type : **Form data**
 - Params :
 ##### Note: trường nào đưa vào thì mới bắt đầu check để sửa, sửa số lượng sẽ ở API khác
 ```
      "id": 9
-     "name": (string) "Dua hau khá ngọt",
-     "code": (string) "dh1"
+     "name": (string) "Dua hau khá ngọt",
+     "code": (string) "dh1"
      "price": (string) "100000"
      "discount_rate": (string) "3"
      "unit": (string) "KG"
@@ -286,14 +288,14 @@
   }
 ```
 
-#### 6. Thêm mới khách hàng
-- Đường dẫn : {{url}}/api/customer/add
+#### 6. Thêm mới khách hàng
+- Đường dẫn : {{url}}/api/customer/add
 - Phương thức : **POST**
 - Type : **Form data**
 - Params :
 ```
-     "customer_name": (string) "Nguyễn Đức Béo",
-     "customer_phone": (string) "0987898767"
+     "customer_name": (string) "Nguyễn Đức Béo",
+     "customer_phone": (string) "0987898767"
      "avatar": (FILE) "a.png"
 ```
 - Success : 
@@ -326,8 +328,9 @@
 ```
 
 #### 7. Danh sách khách hàng
-- Đường dẫn : {{url}}/api/customer/list
+- Đường dẫn : {{url}}/api/customer/list
 - Phương thức : **POST**
+- Type : **JSON**
 - Params :
 ```
   {
@@ -378,14 +381,14 @@
 ```
 
 #### 8. Sửa khách hàng
-- Đường dẫn : {{url}}/api/customer/edit
+- Đường dẫn : {{url}}/api/customer/edit
 - Phương thức : **POST**
 - Type : **Form data**
 - Params :
 ```
-     "customer_name": (string) "Đức Siêu Béo",
-     "customer_phone": (string) "0987898000",
-     "customer_point": (string) "1000"
+     "customer_name": (string) "Đức Siêu Béo",
+     "customer_phone": (string) "0987898000",
+     "customer_point": (string) "1000"
      "avatar": (FILE) "a.png"
 ```
 - Success : 
@@ -414,9 +417,9 @@
   }
 ```
 #### 9. Thêm vào giỏ hàng khi có khách hàng
-- Đường dẫn : {{url}}/api/quote/create
+- Đường dẫn : {{url}}/api/quote/create
 - Phương thức : **POST**
-- Type : **Form data**
+- Type : **JSON**
 - Params :
 ```
    {
@@ -486,9 +489,9 @@
 ```
 
 #### 10. Thêm vào giỏ hàng khi không có khách hàng
-- Đường dẫn : {{url}}/api/quote/create
+- Đường dẫn : {{url}}/api/quote/create
 - Phương thức : **POST**
-- Type : **Form data**
+- Type : **JSON**
 - Params :
 ```
    {
@@ -557,9 +560,9 @@
 ```
 
 #### 11. Xoá sản phẩm trong giỏ hàng khi không có khách hàng
-- Đường dẫn : {{url}}/api/quote/delete-quote-item
+- Đường dẫn : {{url}}/api/quote/delete-quote-item
 - Phương thức : **POST**
-- Type : **Form data**
+- Type : **JSON**
 - Params :
 ```
   {
@@ -614,9 +617,9 @@
 ```
 
 #### 12. Xoá sản phẩm trong giỏ hàng khi có khách hàng
-- Đường dẫn : {{url}}/api/quote/delete-quote-item
+- Đường dẫn : {{url}}/api/quote/delete-quote-item
 - Phương thức : **POST**
-- Type : **Form data**
+- Type : **JSON**
 - Params :
 ```
  {
@@ -673,8 +676,9 @@
 ```
 
 #### 13. lấy cấu hình chiết khấu theo loại khách hàng( không truyền vào type thì lấy cả hai)
-- Đường dẫn : {{url}}/api/config-discount-member/list
+- Đường dẫn : {{url}}/api/config-discount-member/list
 - Phương thức : **POST**
+- Type : **JSON**
 - Params :
 ```
 {
@@ -720,8 +724,9 @@
 ```
 
 #### 14. Tạo cấu hình chiết khấu hoặc sửa cấu hình chiết khấu
-- Đường dẫn : {{url}}/api/config-discount-member/create
+- Đường dẫn : {{url}}/api/config-discount-member/create
 - Phương thức : **POST**
+- Type : **JSON**
 - Params :
 ```
   {
@@ -757,7 +762,7 @@
 ```
 
 #### 15. lấy ra cấu hình số tiền lên VIP
-- Đường dẫn : {{url}}/api/config-vip/detail
+- Đường dẫn : {{url}}/api/config-vip/detail
 - Phương thức : **GET**
 
 - Success : 
@@ -791,9 +796,10 @@
   }
 ```
 
-#### 16. Tạo cấu hình VIP hoặc sửa cấu hình VIP
-- Đường dẫn : {{url}}/api/config-discount-member/create
+#### 16. Tạo cấu hình VIP hoặc sửa cấu hình VIP
+- Đường dẫn : {{url}}/api/config-discount-member/create
 - Phương thức : **POST**
+- Type : **JSON**
 - Params :
 ```
   {
@@ -825,8 +831,8 @@
 ```
 
 #### 17. lấy ra cấu hình số tiền lên điểm thưởng
-- Đường dẫn : {{url}}/api/config-switch-point/detail
-- Phương thức : **GET**
+- Đường dẫn : {{url}}/api/config-switch-point/detail
+- Phương thức : **GET**
 
 - Success : 
 ```
@@ -859,9 +865,10 @@
   }
 ```
 
-#### 18. Tạo cấu hình điêm thưởng hoặc sửa cấu hình điểm thưởng
-- Đường dẫn : {{url}}/api/config-discount-member/create
+#### 18. Tạo cấu hình điêm thưởng hoặc sửa cấu hình điểm thưởng
+- Đường dẫn : {{url}}/api/config-discount-member/create
 - Phương thức : **POST**
+- Type : **JSON**
 - Params :
 ```
   {
@@ -893,8 +900,9 @@
 ```
 
 #### 19. Tạo đơn hàng khi không có khách hàng
-- Đường dẫn : {{url}}/api/order/create
+- Đường dẫn : {{url}}/api/order/create
 - Phương thức : **POST**
+- Type : **JSON**
 - Params :
 ```
   {
@@ -946,8 +954,9 @@
 ```
 
 #### 20. Tạo đơn hàng khi có khách hàng
-- Đường dẫn : {{url}}/api/order/create
+- Đường dẫn : {{url}}/api/order/create
 - Phương thức : **POST**
+- Type : **JSON**
 - Params :
 ```
   {
