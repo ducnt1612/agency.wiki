@@ -452,6 +452,7 @@
         "status": "moi",
         "created_at": "2020-03-15 14:45:11",
         "updated_at": "2020-03-15 15:45:00",
+        "customer_point" : 0
         "quote_item": [
             {
                 "id": 8,
@@ -523,6 +524,7 @@
         "status": "moi",
         "created_at": "2020-03-16 13:14:32",
         "updated_at": "2020-03-16 13:22:20",
+        "customer_point" : 0,
         "quote_item": [
             {
                 "id": 13,
@@ -591,6 +593,7 @@
         "status": "moi",
         "created_at": "2020-03-16 13:14:32",
         "updated_at": "2020-03-16 13:55:38",
+        "customer_point" : 0,
         "quote_item": [
             {
                 "id": 13,
@@ -650,6 +653,7 @@
         "status": "moi",
         "created_at": "2020-03-16 13:15:05",
         "updated_at": "2020-03-16 14:14:36",
+        "customer_point" : 0,
         "quote_item": [
             {
                 "id": 15,
