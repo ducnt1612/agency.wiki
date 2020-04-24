@@ -30,6 +30,8 @@
 | 18 | Tạo cấu hình điêm thưởng hoặc <br /> sửa cấu hình điểm thưởng | api/config-discount-member/create |
 | 19 | Tạo đơn hàng khi không có khách hàng | api/order/create |
 | 20 | Tạo đơn hàng khi có khách hàng | api/order/create |
+| 21 | Xem lịch sử order | api/order/list |
+| 22 | Xem lịch sử order chi tiết | api/order/detail/{id} |
 
 
 #### 1. Đăng nhập
@@ -1013,5 +1015,108 @@
     "code": "400",
     "status": "error",
     "message": "Không đủ điểm đổi thưởng"
+  }
+```
+
+#### 21. Xem lịch sử order
+- Đường dẫn : {{url}}/api/order/list
+- Phương thức : **POST**
+- Type : **JSON**
+- Note : ** Nếu muốn lấy tất cả order thì truyền "all_order" vào customer_name, k truyền thì sẽ lấy những order mà không có khách hàng, truyền tên khách thì lấy ra order tên khách hàng như bình thường **
+- Params :
+```
+  {
+     "customer_name" : "",
+     "status" : "",
+     "page" : 1
+  }
+```
+- Success : 
+```
+  {
+    "code": "200",
+    "status": "success",
+    "message": "Lấy danh sách đơn hàng thành công",
+    "data": [
+        {
+            "id": 1,
+            "quote_id": 13,
+            "user_id": 1,
+            "user_name": "Lê Vân Hạ",
+            "customer_id": null,
+            "customer_name": null,
+            "customer_phone": null,
+            "total_amount": "171500",
+            "shipping_address": null,
+            "note": "adu",
+            "discount_amount": null,
+            "total_amount_receive": "171500",
+            "status": "hoan_thanh",
+            "created_at": "2020-03-18 13:58:25",
+            "updated_at": "2020-03-18 21:01:31",
+            "point_used": "0"
+        }
+    ],
+    "total_page": 1
+  }
+```
+- Error: 
+```
+  {
+    "code": "400",
+    "status": "error",
+    "message": "Xảy ra lỗi khi lấy danh sách đơn hàng"
+  }
+```
+
+#### 22. Xem lịch sử order chi tiết
+- Đường dẫn : {{url}}/api/order/detail/{id}
+- Phương thức : **GET**
+- Success : 
+```
+  {
+    "code": "200",
+    "status": "success",
+    "message": "Lấy chi tiết đơn hàng thành công",
+    "data": {
+        "id": 6,
+        "quote_id": 15,
+        "user_id": 1,
+        "user_name": "Lê Vân Hạ",
+        "customer_id": 2,
+        "customer_name": "Đức Siêu Béo",
+        "customer_phone": "0909890098",
+        "total_amount": "78400",
+        "shipping_address": null,
+        "note": "adu",
+        "discount_amount": "0",
+        "total_amount_receive": "78400",
+        "status": "hoan_thanh",
+        "created_at": "2020-03-18 15:38:00",
+        "updated_at": "2020-03-18 15:38:00",
+        "point_used": "0",
+        "item": [
+            {
+                "id": 3,
+                "order_id": 6,
+                "product_id": 8,
+                "product_name": "Truyện tranh Naruto",
+                "product_code": "naruto1",
+                "qty": "4",
+                "price": "19600",
+                "created_at": "2020-03-18 22:38:00",
+                "updated_at": "2020-03-18 22:38:00",
+                "product_discount_rate": null
+            }
+        ]
+    }
+  }
+```
+- Error: 
+```
+  {
+    "code": "400",
+    "status": "error",
+    "message": "Xảy ra lỗi khi lấy đơn hàng"
   }
 ```
